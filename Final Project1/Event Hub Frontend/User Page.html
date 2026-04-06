@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EventHub Connect - Smart Event Management & Vendor Stall Booking System">
+    <meta name="keywords" content="Event Management, Vendor Booking, Event Organizing">
+    <title>Event Managing Hub - EventHub Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #333;
+            --text-light: #666;
+            --success: #2ecc71;
+            --pending: #f39c12;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --border: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Optima';
+        }
+
+        header p {
+            opacity: 0.95;
+            font-size: 1.1rem;
+            font-weight: 300;
+            font-family: 'Rockwell Extra Bold';
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: white;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            border: none;
+            padding: 12px 20px;
+            background: transparent;
+            color: var(--text);
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            font-family: 'Rockwell';
+
+        }
+
+        nav button:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-2px);
+
+        }
+
+        nav button a {
+            color: inherit;
+            text-decoration: none;
+
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            font-weight: 600;
+            font-family: 'Constantia';
+        }
+
+        /* CARD */
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin: 0.5rem 0;
+        }
+
+        /* BUTTON STYLES */
+        .primary-btn,
+        .secondary-btn,
+        .btn-primary {
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .primary-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .secondary-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        /* INPUT & FORM STYLES */
+        input[type="date"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            margin-top: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(106, 17, 203, 0.2);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            margin-top: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(106, 17, 203, 0.2);
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* DASHBOARD & LIST STYLES */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        li:hover {
+            background: #f1f4fb;
+            transform: translateX(5px);
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pending {
+            background: linear-gradient(135deg, var(--pending), #e8860f);
+            color: white;
+        }
+
+        .confirmed {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+            color: white;
+        }
+
+        #paymentStatus {
+            margin-top: 10px;
+            font-weight: 600;
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+
+        /* Booking Table */
+        .booking-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .booking-table thead {
+            background: #667eea;
+            color: white;
+        }
+
+        .booking-table th,
+        .booking-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .booking-table tbody tr:hover {
+            background-color: #f5f7fa;
+        }
+
+        /* STAR RATING */
+        .stars {
+            display: flex;
+            gap: 10px;
+            font-size: 2.5rem;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+
+        .star {
+            color: #ddd;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .star:hover {
+            transform: scale(1.2);
+            color: #ffc107;
+        }
+
+        .star.active {
+            color: #f1c40f;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+        }
+
+        /* ABOUT US SECTION */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .page-header {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+        }
+
+        .page-header h1 {
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-member-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .team-member h3 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+        }
+
+        .team-member p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        /* USER PROFILE SECTION */
+        .profile-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.3);
+            flex-shrink: 0;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .profile-info p {
+            margin: 0.8rem 0;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .profile-info strong {
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        /* STATS SECTION */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* SEARCH & FILTER */
+        .search-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-light);
+            background: white;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Event Hub Connect</h1>
+        <p>Smart Event Management & Vendor Stall booking System</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('events')">🎉 Events</button>
+        <button onclick="showSection('stalls')">🏪 Stalls</button>
+        <button onclick="showSection('dashboard')">📊 Dashboard</button>
+        <button onclick="showSection('my bookings')">📋 My Bookings</button>
+        <button onclick="showSection('review')">📝 Review</button>
+        <button onclick="showSection('about')">ℹ About Us</button>
+        <button onclick="showSection('profile')">👨🏻‍💼Profile</button>
+        <button onclick="logout()">🚪 Logout</button>
+    </nav>
+
+    <!-- EVENTS -->
+    <section id="events" class="section active">
+        <h2>🎉 Upcoming Events</h2>
+
+        <div class="search-box">
+            <input type="text" id="eventSearch" placeholder="Search events..."
+                style="padding: 10px; border: 2px solid var(--border); border-radius: 8px;">
+            <button class="secondary-btn" onclick="filterEvents()">Filter</button>
+        </div>
+
+        <div id="eventsList">
+            <div style="text-align: center; padding: 2rem; color: var(--text-light);">
+                <p>Loading upcoming events from server...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STALLS -->
+    <section id="stalls" class="section">
+        <h2>🏪 Available Stalls</h2>
+
+        <div class="search-box">
+            <input type="text" id="stallSearch" placeholder="Search stalls by type..."
+                style="padding: 10px; border: 2px solid var(--border); border-radius: 8px;">
+            <button class="secondary-btn" onclick="filterStalls()">Filter</button>
+        </div>
+
+        <div id="stallsList">
+            <div style="text-align: center; padding: 2rem; color: var(--text-light);">
+                <p>Loading available stalls from server...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section">
+        <h2>📊 Dashboard</h2>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalBookings">0</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRevenue">₹0</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="confirmedBookings">0</div>
+                <div class="stat-label">Confirmed Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingBookings">0</div>
+                <div class="stat-label">Pending Bookings</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📋 Recent Bookings</h3>
+            <ul id="bookingList">
+                <li style="border-left: none; background: #f8f9fa; padding: 20px; text-align: center;">No bookings yet.
+                    Start booking stalls to see them here!</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>💳 Payment Information</h3>
+            <p><strong>Pending Amount:</strong> <span id="pendingAmount"
+                    style="color: var(--primary); font-size: 1.3rem; font-weight: 700;">₹0</span></p>
+            <p style="color: var(--text-light); margin-top: 1rem;">You have pending payments for your bookings. Complete
+                payment to confirm your stalls.</p>
+            <button class="primary-btn" onclick="makePayment()" style="margin-top: 1rem;">Proceed to Payment</button>
+            <p id="paymentStatus" style="margin-top: 1rem;"></p>
+        </div>
+    </section>
+
+    <!-- MY BOOKINGS -->
+    <section id="my bookings" class="section">
+        <h2 style="margin-bottom: 2rem; color: #333;">📋 My Bookings</h2>
+        <div style="overflow-x: auto;">
+            <table class="booking-table" id="bookingsTable">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsTableBody">
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- REVIEW -->
+    <section id="review" class="section">
+        <h2>📝 Reviews & Feedback</h2>
+
+        <div class="card">
+            <h3>Share Your Experience</h3>
+            <p style="color: var(--text-light); margin-bottom: 1rem;">Help us improve by sharing your feedback about our
+                services.</p>
+
+            <label style="font-weight: 600; margin-top: 1rem; display: block;">Rate your experience:</label>
+            <div class="stars">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+
+            <label style="font-weight: 600; margin-top: 1rem; display: block;">Your feedback:</label>
+            <textarea id="reviewText" placeholder="Tell us about your experience with EventHub Connect..."></textarea>
+
+            <button class="primary-btn" onclick="submitReview()">Submit Feedback</button>
+            <p id="reviewMsg" style="margin-top: 1rem; font-weight: 600;"></p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Your Ratings Summary</h3>
+            <p id="ratingsSummary" style="color: var(--text-light); margin: 1rem 0;">You haven't submitted any reviews
+                yet.</p>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="page-header">
+                <h1>About EventHub</h1>
+                <p>Revolutionizing event management and vendor collaboration</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2>Our Mission</h2>
+                <p>EventHub is dedicated to providing a seamless platform that connects event organizers, vendors, and
+                    attendees. We aim to make event planning and management efficient, transparent, and accessible to
+                    everyone.</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2>Our Vision</h2>
+                <p>To become the leading event management platform globally, empowering businesses to showcase their
+                    products and services while creating memorable experiences for event attendees.</p>
+            </div>
+
+            <div class="page-header" style="margin-top: 2rem;">
+                <h2>Meet Our Team</h2>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-member-avatar">👨‍💼</div>
+                    <h3>S.Naveed Ahmed</h3>
+                    <p><strong>CEO & Founder</strong></p>
+                    <p>Passionate about event innovation with 15+ years of industry experience.</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-avatar">👨‍💼</div>
+                    <h3>Z.Syed Zaibuddin</h3>
+                    <p><strong>Co-Founder</strong></p>
+                    <p>Technology leader driving our platform's innovation and reliability.</p>
+                </div>
+            </div>
+
+            <div class="page-header" style="margin-top: 3rem;">
+                <h2>Contact & Support</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div class="card">
+                    <h3>📧 Email</h3>
+                    <p><a href="mailto:support@eventhub.com"
+                            style="color: var(--primary); text-decoration: none;">support@eventhub.com</a></p>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Response within 24 hours</p>
+                </div>
+
+                <div class="card">
+                    <h3>📞 Phone</h3>
+                    <p><a href="tel:+12345678900" style="color: var(--primary); text-decoration: none;">+1 (234)
+                            567-8900</a></p>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Mon-Fri, 9AM-6PM EST</p>
+                </div>
+
+                <div class="card">
+                    <h3>🌐 Social Media</h3>
+                    <p>
+                        <a href="#"
+                            style="color: var(--primary); text-decoration: none; margin-right: 1rem;">Facebook</a>
+                        <a href="#"
+                            style="color: var(--primary); text-decoration: none; margin-right: 1rem;">Instagram</a>
+                        <a href="#" style="color: var(--primary); text-decoration: none;">LinkedIn</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem; background: rgba(99, 102, 241, 0.05);">
+                <h3>Legal Information</h3>
+                <p>
+                    <a href="#" style="color: var(--primary); text-decoration: none; margin-right: 2rem;">Terms of
+                        Service</a>
+                    <a href="#" style="color: var(--primary); text-decoration: none; margin-right: 2rem;">Privacy
+                        Policy</a>
+                    <a href="#" style="color: var(--primary); text-decoration: none;">Cookie Policy</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="section">
+        <h2 style="margin-bottom: 2rem; color: #333;">My Profile</h2>
+
+        <div class="profile-section">
+            <div class="profile-header">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-info">
+                    <h2 id="profileName"></h2>
+                    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                    <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+                    <p><strong>Business:</strong> <span id="profileBusiness"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3>Edit Profile Information</h3>
+            <form onsubmit="updateProfile(event)">
+                <div class="form-group">
+                    <label for="editName">Full Name:</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editUsername">Username:</label>
+                    <input type="text" id="editUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email Address:</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPhone">Phone Number:</label>
+                    <input type="tel" id="editPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBusiness">Business Name:</label>
+                    <input type="text" id="editBusiness" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAddress">Address:</label>
+                    <input type="text" id="editAddress" required>
+                </div>
+                <button type="submit" class="btn-primary">Update Profile</button>
+            </form>
+        </div>
+
+        <footer>
+            © 2026 Event Managing Hub
+        </footer>
+
+        <script>
+            'use strict';
+
+            // ============ GLOBAL VARIABLES ============
+            let bookings = [];
+            let archivedBookings = [];
+            let selectedRating = 0;
+            let reviews = [];
+            let currentUser = {};
+
+            async function loadFromDatabase() {
+                await loadProfile();
+                await loadEvents();
+                await loadStalls();
+                await loadMyBookings();
+                await updateReviews();
+                await updateDashboard();
+            }
+
+            async function loadEvents() {
+                const container = document.getElementById('eventsList');
+                try {
+                    const response = await fetch('/api/events');
+                    const events = await response.json();
+
+                    if (events.length === 0) {
+                        container.innerHTML = '<div class="card"><p style="text-align:center;">No upcoming events found.</p></div>';
+                        return;
+                    }
+
+                    container.innerHTML = events.map(event => `
+                        <div class="card">
+                            <h3>${event.event_name}</h3>
+                            <p><strong>Date:</strong> ${event.event_date}</p>
+                            <p><strong>Location:</strong> ${event.location}</p>
+                            <p>${event.description || ''}</p>
+                            <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                                <button class="primary-btn" onclick="showSection('stalls')" style="flex: 1;">Book Stall</button>
+                                <button class="secondary-btn" onclick="bookEvent('${event.event_name}')" style="flex: 1;">Interested</button>
+                            </div>
+                        </div>
+                    `).join('');
+                } catch (e) {
+                    container.innerHTML = '<p style="color:var(--danger);">Error loading events.</p>';
+                }
+            }
+
+            async function loadStalls() {
+                const container = document.getElementById('stallsList');
+                try {
+                    const response = await fetch('/api/stalls');
+                    const stalls = await response.json();
+
+                    if (stalls.length === 0) {
+                        container.innerHTML = '<div class="card"><p style="text-align:center;">No stalls available currently.</p></div>';
+                        return;
+                    }
+
+                    container.innerHTML = stalls.map(stall => `
+                        <div class="card">
+                            <h3>${stall.stall_name}</h3>
+                            <p><strong>Category:</strong> ${stall.category}</p>
+                            <p><strong>Price:</strong> ₹${stall.price.toLocaleString()}</p>
+                            <p><strong>Status:</strong> <span class="badge ${stall.availability === 'Available' ? 'confirmed' : 'pending'}">${stall.availability}</span></p>
+                            <div style="margin-top: 1rem;">
+                                <label>Select Date:</label>
+                                <input type="date" id="date_${stall.stall_id}">
+                                <button class="primary-btn" onclick="bookStall(${stall.stall_id}, '${stall.stall_name}', 'date_${stall.stall_id}', ${stall.price})" 
+                                    ${stall.availability !== 'Available' ? 'disabled style="opacity:0.5; cursor:not-allowed;"' : ''}>
+                                    ${stall.availability === 'Available' ? 'Book Now' : 'Not Available'}
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                } catch (e) {
+                    container.innerHTML = '<p style="color:var(--danger);">Error loading stalls.</p>';
+                }
+            }
+
+            // ============ NAVIGATION ============
+            function showSection(id) {
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                const targetSection = document.getElementById(id);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            // ============ EVENTS SECTION ============
+            function filterEvents() {
+                const searchTerm = document.getElementById('eventSearch')?.value.toLowerCase() || '';
+                const eventsList = document.getElementById('eventsList');
+                const cards = eventsList?.querySelectorAll('.card') || [];
+
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    card.style.display = text.includes(searchTerm) ? 'block' : 'none';
+                });
+            }
+
+            function bookEvent(eventName) {
+                showAlert(`Great! You are interested in ${eventName}. Check our stalls section to book!`, 'success');
+            }
+
+            // ============ STALLS SECTION ============
+            function filterStalls() {
+                const searchTerm = document.getElementById('stallSearch')?.value.toLowerCase() || '';
+                const stallsList = document.getElementById('stallsList');
+                const cards = stallsList?.querySelectorAll('.card') || [];
+
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    card.style.display = text.includes(searchTerm) ? 'block' : 'none';
+                });
+            }
+
+            async function bookStall(stallId, stallName, dateId, price) {
+                const date = document.getElementById(dateId)?.value;
+
+                if (!date) {
+                    showAlert('Please select a date', 'error');
+                    return;
+                }
+
+                const selectedDate = new Date(date);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                if (selectedDate < today) {
+                    showAlert('Please select a future date', 'error');
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/api/bookings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            stall_id: stallId,
+                            booking_date: date,
+                            amount: price
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        showAlert(`${stallName} booked successfully! (BK ID: ${result.booking_code})`, 'success');
+                        await updateDashboard();
+                        showSection('dashboard');
+                    } else {
+                        showAlert(result.error || 'Booking failed', 'error');
+                    }
+                } catch (e) {
+                    showAlert('Network error', 'error');
+                }
+            }
+
+            // ============ DASHBOARD SECTION ============
+            async function updateDashboard() {
+                try {
+                    const response = await fetch('/api/user/bookings');
+                    bookings = await response.json();
+
+                    const totalBookings = bookings.length;
+                    const confirmedBookings = bookings.filter(b => b.status === 'Confirmed').length;
+                    const pendingBookings = bookings.filter(b => b.status === 'Pending').length;
+                    const totalRevenue = bookings.reduce((sum, b) => sum + (parseFloat(b.amount) || 0), 0);
+                    const pendingAmount = bookings.filter(b => b.status === 'Pending').reduce((sum, b) => sum + (parseFloat(b.amount) || 0), 0);
+
+                    document.getElementById('totalBookings').textContent = totalBookings;
+                    document.getElementById('confirmedBookings').textContent = confirmedBookings;
+                    document.getElementById('pendingBookings').textContent = pendingBookings;
+                    document.getElementById('totalRevenue').textContent = '₹' + totalRevenue.toLocaleString();
+                    document.getElementById('pendingAmount').textContent = '₹' + pendingAmount.toLocaleString();
+
+                    // Update UI Lists
+                    loadMyBookings(); // This will now use the 'bookings' array fetched here
+                    const list = document.getElementById('bookingList'); // Changed from pendingBookingsList to bookingList
+                    if (!list) return;
+                    const pending = bookings.filter(b => b.status === 'Pending');
+                    if (pending.length === 0) {
+                        list.innerHTML = '<li style="border-left: none; background: #f8f9fa; padding: 20px; text-align: center;">No pending bookings.</li>';
+                    } else {
+                        list.innerHTML = pending.map(b => `
+                    <li>
+                        <div style="flex:1;">
+                            <strong>${b.stall_name || 'Stall'}</strong>
+                            <br/><small>Date: ${b.booking_date} | Price: ₹${b.amount}</small>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <span class="badge pending">Pending</span>
+                            <button class="secondary-btn" onclick="cancelBooking('${b.booking_code}')">Cancel</button>
+                        </div>
+                    </li>
+                `).join('');
+                    }
+                } catch (e) {
+                    console.error('Error updating dashboard:', e);
+                }
+            }
+
+            function updateStatistics() {
+                // This function is now redundant as its logic is integrated into updateDashboard
+                // Keeping it for now, but it will not be called directly.
+                const totalBookings = bookings.length;
+                const confirmedBookings = bookings.filter(b => b.status === 'Confirmed').length;
+                const pendingBookings = bookings.filter(b => b.status === 'Pending').length;
+                const totalRevenue = bookings.reduce((sum, b) => sum + (b.price || 0), 0);
+                const pendingAmount = bookings.filter(b => b.status === 'Pending').reduce((sum, b) => sum + (b.price || 0), 0);
+
+                document.getElementById('totalBookings').textContent = totalBookings;
+                document.getElementById('confirmedBookings').textContent = confirmedBookings;
+                document.getElementById('pendingBookings').textContent = pendingBookings;
+                document.getElementById('totalRevenue').textContent = '₹' + totalRevenue.toLocaleString();
+                document.getElementById('pendingAmount').textContent = '₹' + pendingAmount.toLocaleString();
+            }
+
+            async function makePayment() {
+                if (bookings.length === 0 || !bookings.some(b => b.status === 'Pending')) {
+                    showAlert('No pending bookings to pay for', 'error');
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/api/bookings/payment', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'pay_all' })
+                    });
+
+                    if (response.ok) {
+                        showAlert('Payment successful! Your bookings are now confirmed.', 'success');
+                        document.getElementById('paymentStatus').innerHTML = '<span style="color: var(--success); font-weight: 700;">✓ Payment Successful! 🎉</span>';
+                        await updateDashboard();
+                    }
+                } catch (e) {
+                    showAlert('Payment failed', 'error');
+                }
+            }
+
+            // My Bookings (unified with `bookings` array)
+            function loadMyBookings() {
+                const tbody = document.getElementById('bookingsTableBody');
+                if (!tbody) return;
+
+                const html = bookings.map(b => `
+            <tr>
+                <td>${b.booking_code || '---'}</td>
+                <td>${b.stall_name || 'Stall'}</td>
+                <td>${b.booking_date || b.created_at || '---'}</td>
+                <td>₹${(parseFloat(b.amount) || 0).toLocaleString()}</td>
+                <td><span class="badge ${b.status.toLowerCase()}">${b.status}</span></td>
+                <td>
+                    <button class="secondary-btn" onclick="viewBookingDetails('${b.booking_code}')">View</button>
+                </td>
+            </tr>
+        `).join('');
+
+                tbody.innerHTML = html || '<tr><td colspan="6" style="text-align:center;padding:16px;color:var(--text-light);">No bookings yet.</td></tr>';
+            }
+
+            function filterBookings() {
+                const statusFilterEl = document.getElementById('bookingStatusFilter');
+                const statusFilter = statusFilterEl ? statusFilterEl.value : '';
+                const tbody = document.getElementById('bookingsTableBody');
+                if (!tbody) return;
+
+                const filtered = statusFilter ? archivedBookings.filter(b => b.status.toLowerCase() === statusFilter.toLowerCase()) : archivedBookings;
+
+                const html = filtered.map(b => `
+            <tr>
+                <td>${b.bookingId || ''}</td>
+                <td>${b.stall || ''}</td>
+                <td>${b.date || b.bookingDate || ''}</td>
+                <td>₹${(b.price || 0).toLocaleString()}</td>
+                <td>${b.status}</td>
+                <td>
+                    <button class="secondary-btn" onclick="viewBookingDetails('${b.bookingId}')">View</button>
+                    ${b.status !== 'Cancelled' ? `<button class="secondary-btn" style="margin-left:8px;" onclick="cancelArchivedBooking('${b.bookingId}')">Cancel</button>` : ''}
+                </td>
+            </tr>
+        `).join('');
+
+                tbody.innerHTML = html || '<tr><td colspan="6" style="text-align:center;padding:16px;color:var(--text-light);">No bookings found.</td></tr>';
+            }
+
+            function viewBookingDetails(bookingId) {
+                const booking = archivedBookings.find(b => b.bookingId === bookingId) || bookings.find(b => b.bookingId === bookingId);
+                if (!booking) {
+                    showAlert('Booking not found', 'error');
+                    return;
+                }
+                showAlert(`Booking ${bookingId}: ${booking.stall} on ${booking.date} - Status: ${booking.status}`, 'success');
+            }
+
+            function cancelBooking(bookingId) {
+                const idx = bookings.findIndex(b => b.bookingId === bookingId);
+                if (idx === -1) {
+                    showAlert('Booking not found or already confirmed', 'error');
+                    return;
+                }
+
+                const confirmCancel = confirm('Are you sure you want to cancel this booking?');
+                if (!confirmCancel) return;
+
+                // Remove the booking (free the slot)
+                const [removed] = bookings.splice(idx, 1);
+                saveToLocalStorage();
+                updateDashboard();
+                loadMyBookings();
+                showAlert(`Cancelled: ${removed.stall}`, 'success');
+            }
+
+            // Cancel a booking that is already confirmed/archived
+            function cancelArchivedBooking(bookingId) {
+                const idx = archivedBookings.findIndex(b => b.bookingId === bookingId);
+                if (idx === -1) {
+                    showAlert('Archived booking not found', 'error');
+                    return;
+                }
+
+                const confirmCancel = confirm('Are you sure you want to cancel this booking? This will mark it as cancelled.');
+                if (!confirmCancel) return;
+
+                archivedBookings[idx].status = 'Cancelled';
+                saveToLocalStorage();
+                loadMyBookings();
+                showAlert(`Cancelled archived booking: ${archivedBookings[idx].stall}`, 'success');
+            }
+
+            // ============ REVIEW SECTION ============
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('.star').forEach(star => {
+                    star.onclick = () => {
+                        selectedRating = star.dataset.value;
+                        document.querySelectorAll('.star').forEach(s => {
+                            s.classList.toggle('active', s.dataset.value <= selectedRating);
+                        });
+                    };
+                });
+            });
+
+            async function submitReview() {
+                const text = document.getElementById('reviewText')?.value || '';
+
+                if (!text || selectedRating == 0) {
+                    showAlert('Please rate and write your feedback', 'error');
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/api/reviews', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ rating: selectedRating, text: text })
+                    });
+
+                    if (response.ok) {
+                        document.getElementById('reviewMsg').innerHTML = `<span style="color: var(--success);">✓ Thanks! Saved to Database. Your feedback helps us improve</span>`;
+                        document.getElementById('reviewText').value = '';
+                        selectedRating = 0;
+                        document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+                        await updateReviews();
+                        showAlert('Review saved to database!', 'success');
+                    }
+                } catch (e) {
+                    showAlert('Failed to save review', 'error');
+                }
+            }
+
+            async function updateReviews() {
+                try {
+                    const res = await fetch('/api/reviews');
+                    reviews = await res.json();
+                    updateRatingsSummary();
+                } catch (e) { }
+            }
+
+            function updateRatingsSummary() {
+                const summaryDiv = document.getElementById('ratingsSummary');
+                if (reviews.length === 0) {
+                    summaryDiv.textContent = 'You haven\'t submitted any reviews yet.';
+                } else {
+                    const avgRating = (reviews.reduce((sum, r) => sum + parseInt(r.rating), 0) / reviews.length).toFixed(1);
+                    summaryDiv.innerHTML = `
+            <strong>Average Rating:</strong> ${avgRating} ⭐ (${reviews.length} review${reviews.length > 1 ? 's' : ''})
+            <br/><small style="color: var(--text-light); margin-top: 0.5rem;">Your latest feedback: "${reviews[reviews.length - 1].text.substring(0, 100)}..."</small>
+        `;
+                }
+            }
+
+            // ============ PROFILE SECTION ============
+            async function loadProfile() {
+                try {
+                    const response = await fetch('/api/user/profile');
+                    const user = await response.json();
+
+                    if (user && !user.error) {
+                        currentUser = user;
+                        document.getElementById('profileName').textContent = user.full_name || user.username;
+                        document.getElementById('profileEmail').textContent = user.email;
+                        document.getElementById('profilePhone').textContent = user.phone || 'Not set';
+                        document.getElementById('profileBusiness').textContent = user.business_name || 'Not set';
+
+                        document.getElementById('editName').value = user.full_name || '';
+                        document.getElementById('editUsername').value = user.username || '';
+                        document.getElementById('editEmail').value = user.email || '';
+                        document.getElementById('editPhone').value = user.phone || '';
+                        document.getElementById('editBusiness').value = user.business_name || '';
+                        document.getElementById('editAddress').value = user.address || '';
+                    }
+                } catch (e) {
+                    console.error('Error loading profile:', e);
+                }
+            }
+
+            async function updateProfile(event) {
+                event.preventDefault();
+
+                const fullName = document.getElementById('editName').value.trim();
+                const username = document.getElementById('editUsername').value.trim();
+                const email = document.getElementById('editEmail').value.trim();
+                const phone = document.getElementById('editPhone').value.trim();
+                const businessName = document.getElementById('editBusiness').value.trim();
+                const address = document.getElementById('editAddress').value.trim();
+
+                try {
+                    const response = await fetch('/api/user/profile', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            full_name: fullName,
+                            username: username,
+                            email: email,
+                            phone: phone,
+                            business_name: businessName,
+                            address: address
+                        })
+                    });
+
+                    if (response.ok) {
+                        showAlert('Profile updated in database!', 'success');
+                        await loadProfile();
+                    } else {
+                        showAlert('Update failed', 'error');
+                    }
+                } catch (e) {
+                    showAlert('Network error', 'error');
+                }
+            }
+
+            // ============ NOTIFICATION SYSTEM ============
+            function showAlert(message, type) {
+                const alertBox = document.createElement('div');
+                const bgColor = type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--info)';
+
+                alertBox.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        background: ${bgColor};
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        font-weight: 500;
+        z-index: 9999;
+        animation: slideIn 0.3s ease;
+        max-width: 300px;
+    `;
+
+                alertBox.textContent = message;
+                document.body.appendChild(alertBox);
+
+                setTimeout(() => {
+                    alertBox.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => alertBox.remove(), 300);
+                }, 3000);
+            }
+
+            function logout() {
+                const confirm = window.confirm('Are you sure you want to logout?');
+                if (confirm) {
+                    window.location.href = '/user/logout';
+                }
+            }
+
+            // Add animations
+            const style = document.createElement('style');
+            style.textContent = `
+    @keyframes slideIn {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+`;
+            document.head.appendChild(style);
+
+            // ============ INITIALIZATION ============
+            window.addEventListener('DOMContentLoaded', () => {
+                loadFromDatabase();
+            });
+        </script>
+
+</body>
+
+</html>

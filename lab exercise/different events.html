@@ -1,0 +1,208 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>EventHub Connect - Event Management</title> 
+<style> 
+/* ====== CSS ====== */ 
+body { 
+    font-family: Arial, sans-serif; 
+    background: #f5f7fb; 
+    margin: 0; 
+    padding: 0;  
+}
+header { 
+    background: linear-gradient(135deg, #6a11cb, #2575fc); 
+    color: white; 
+    text-align: center; 
+    padding: 40px 15px; 
+} 
+header h1 { 
+    margin: 0; 
+    font-size: 2.5rem; 
+} 
+nav { 
+    display: flex; 
+    justify-content: center; 
+    gap: 10px; 
+    background: #fff; 
+    padding: 15px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+} 
+nav div { 
+    padding: 10px 20px; 
+    cursor: pointer; 
+    border-radius: 25px; 
+    transition: 0.3s; 
+} 
+nav div:hover { 
+    background: linear-gradient(135deg, #6a11cb, #2575fc); 
+    color: #fff; 
+} 
+.section { 
+    display: none; 
+    max-width: 900px; 
+    margin: 20px auto; 
+    padding: 20px; 
+} 
+.section.active { display: block; } 
+.card { 
+    background: #fff; 
+  border: 1px solid #ccc; 
+    padding: 15px; 
+    margin: 10px 0; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); 
+    transition: 0.3s; 
+    cursor: pointer; 
+} 
+.card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12); 
+} 
+button { 
+    padding: 8px 15px; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    margin-top: 10px; 
+} 
+button.primary { 
+    background: linear-gradient(135deg, #6a11cb, #2575fc); 
+    color: #fff; 
+} 
+button.secondary { 
+    background: transparent; 
+    color: #6a11cb; 
+    border: 2px solid #6a11cb; 
+} 
+button.secondary:hover { 
+    background: #6a11cb; 
+    color: #fff; 
+} 
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 10px; 
+} 
+th, td { 
+    padding: 10px; 
+    border: 1px solid #ccc; 
+ text-align: left; 
+} 
+</style> 
+</head> 
+<body> 
+<header> 
+    <h1>EventHub Connect</h1> 
+    <p>Smart Event Management & Vendor Stall Booking</p> 
+</header> 
+<nav> 
+    <div id="navEvents">🎉 Events</div> 
+    <div id="navStalls">🏪 Stalls</div> 
+    <div id="navBookings">📋 My Bookings</div> 
+</nav> 
+<!-- EVENTS --> 
+<section id="events" class="section active"> 
+    <h2>🎉 Upcoming Events</h2> 
+    <div class="card" id="event1"> 
+        <h3>Food Carnival 2026</h3> 
+        <p>Date: 20 Feb 2026 | Location: City Ground</p> 
+        <button class="primary" id="interested1">Interested</button> 
+    </div> 
+    <div class="card" id="event2"> 
+        <h3>Arts & Culture Expo</h3> 
+        <p>Date: 28 Feb 2026 | Location: Convention Center</p> 
+        <button class="primary" id="interested2">Interested</button> 
+    </div> 
+</section> 
+<!-- STALLS --> 
+<section id="stalls" class="section"> 
+    <h2>🏪 Available Stalls</h2> 
+    <div class="card" id="stall1"> 
+        <h3>Stall A1 - Food Vendor</h3> 
+        <p>Price: ₹3,000 per day</p> 
+        <label>Select Date:</label> 
+        <input type="date" id="dateA1"> 
+        <button class="primary" id="bookA1">Book Now</button> 
+    </div> 
+    <div class="card" id="stall2"> 
+  <h3>Stall B2 - Merchandise</h3> 
+        <p>Price: ₹2,000 per day</p> 
+        <label>Select Date:</label> 
+        <input type="date" id="dateB2"> 
+        <button class="primary" id="bookB2">Book Now</button> 
+    </div> 
+</section> 
+<!-- MY BOOKINGS --> 
+<section id="myBookings" class="section"> 
+    <h2>📋 My Bookings</h2> 
+    <table> 
+        <thead> 
+            <tr> 
+                <th>Booking ID</th> 
+                <th>Event/Stall</th> 
+                <th>Date</th> 
+                <th>Price</th> 
+                <th>Status</th> 
+            </tr> 
+        </thead> 
+        <tbody id="bookingTableBody"> 
+        </tbody> 
+    </table> 
+</section> 
+<script> 
+// ======= JavaScript ======= 
+let bookings = []; 
+// Navigation events 
+document.getElementById('navEvents').addEventListener('click', () => showSection('events')); 
+document.getElementById('navStalls').addEventListener('click', () => showSection('stalls')); 
+document.getElementById('navBookings').addEventListener('click', () => showSection('myBookings')); 
+// Show/hide sections 
+function showSection(id) { 
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); 
+    document.getElementById(id).classList.add('active'); 
+} 
+// Event buttons 
+document.getElementById('interested1').addEventListener('click', () => alert('You are interested in Food Carnival 2026!')); 
+document.getElementById('interested2').addEventListener('click', () => alert('You are interested in Arts & Culture Expo!')); 
+// Stall booking 
+document.getElementById('bookA1').addEventListener('click', () => 
+bookStall('Stall A1 - Food Vendor', 'dateA1', 3000)); 
+document.getElementById('bookB2').addEventListener('click', () => 
+bookStall('Stall B2 - Merchandise', 'dateB2', 2000)); 
+function bookStall(stall, dateId, price) { 
+    const date = document.getElementById(dateId).value; 
+    if (!date) { alert('Please select a date'); return; } 
+    const booking = { 
+        id: 'BK' + Date.now(), 
+        name: stall, 
+        date: date, 
+        price: price, 
+        status: 'Pending' 
+    }; 
+    bookings.push(booking); 
+    updateBookingTable(); 
+    alert(`${stall} booked for ${date}!`); 
+} 
+// Update table 
+function updateBookingTable() { 
+    const tbody = document.getElementById('bookingTableBody'); 
+    tbody.innerHTML = bookings.map(b => ` 
+        <tr> 
+            <td>${b.id}</td> 
+            <td>${b.name}</td> 
+            <td>${b.date}</td> 
+            <td>₹${b.price}</td> 
+            <td>${b.status}</td> 
+        </tr> 
+    `).join(''); 
+} 
+</script> 
+ 
+</body> 
+</html>

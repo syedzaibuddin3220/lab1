@@ -1,0 +1,136 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Event Managing Hub - EventHub Connect</title> 
+    <link 
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;
+700&display=swap" rel="stylesheet"> 
+ 
+<style> 
+    :root{ 
+    --primary:#6a11cb; 
+    --secondary:#2575fc; 
+    --bg:#f5f7fb; 
+    --card:#ffffff; 
+    --text:#333; 
+    --text-light:#666; 
+    --success:#2ecc71; 
+    --pending:#f39c12; 
+    --danger:#e74c3c;
+      --warning:#f39c12; 
+    --info:#3498db; 
+    --border:#e0e0e0; 
+    --shadow: 0 4px 15px rgba(0,0,0,0.08); 
+    --transition: all 0.3s ease; 
+} 
+ 
+*{  
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+} 
+ 
+html { 
+    scroll-behavior: smooth; 
+} 
+ 
+body{ 
+    margin: 0; 
+    font-family: 'Poppins', sans-serif; 
+    background: var(--bg); 
+    color: var(--text); 
+    line-height: 1.6; 
+} 
+ 
+/* HEADER */ 
+header{ 
+    background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+    color: white; 
+    padding: 40px 15px; 
+    text-align: center; 
+    box-shadow: var(--shadow); 
+} 
+ 
+header h1{ 
+    margin: 0; 
+    font-size: 2.5rem; 
+    font-weight: 700; 
+    margin-bottom: 0.5rem; 
+    font-family: 'Optima'; 
+} 
+ 
+header p{ 
+    opacity: 0.95; 
+    font-size: 1.1rem; 
+    font-weight: 300; 
+    font-family: 'Rockwell Extra Bold'; 
+} 
+ 
+/* NAVBAR */ 
+nav { 
+    display: flex; 
+    justify-content: center; 
+    gap: 10px; 
+    background: white; 
+    padding: 15px; 
+    box-shadow: var(--shadow); 
+    flex-wrap: wrap; 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+} 
+ 
+nav button{ 
+    border: none; 
+    padding: 12px 20px; 
+    background: transparent; 
+    color: var(--text); 
+    font-weight: 500; 
+    cursor: pointer; 
+    border-radius: 25px; 
+    transition: var(--transition); 
+    font-size: 0.95rem; 
+        font-family: 'Rockwell'; 
+ 
+} 
+ 
+nav button:hover { 
+    background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+ transform: translateY(-2px); 
+     
+} 
+ 
+nav button a { 
+    color: inherit; 
+    text-decoration: none; 
+     
+} 
+</style> 
+</head> 
+<body> 
+ 
+<header> 
+    <h1>Event Hub Connect</h1> 
+    <p>Smart Event Management & Vendor Stall booking System</p> 
+</header> 
+ 
+<nav> 
+    <button onclick="showSection('events')">🎉 Events</button> 
+    <button onclick="showSection('stalls')">🏪 Stalls</button> 
+    <button onclick="showSection('dashboard')">📊 Dashboard</button> 
+    <button onclick="showSection('my bookings')">📋 My Bookings</button> 
+    <button onclick="logout()">🚪 Logout</button> 
+</nav> 
+<script> 
+    // ============ NAVIGATION ============ 
+function showSection(id) { 
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); 
+    const targetSection = document.getElementById(id); 
+    if (targetSection) { 
+        targetSection.classList.add('active'); 
+        window.scrollTo({ top: 0, behavior: 'smooth' }); 
+    } 
+} 
+</script>
+</body>
+</html>    

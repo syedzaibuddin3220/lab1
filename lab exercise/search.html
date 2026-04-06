@@ -1,0 +1,69 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Event Managing Hub - EventHub Connect</title> 
+    <link 
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;
+700&display=swap" rel="stylesheet"> 
+<style> 
+    .section{ 
+    display: none; 
+    padding: 40px 20px; 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    animation: fadeIn 0.3s ease; 
+} 
+.section.active{ 
+    display: block; 
+} 
+.secondary-btn { 
+    background: transparent; 
+    color: var(--primary); 
+    border: 2px solid var(--primary); 
+} 
+.secondary-btn:hover { 
+    background: var(--primary); 
+    color: white; 
+} 
+.search-box { 
+    background: white; 
+    padding: 1.5rem; 
+    border-radius: 12px; 
+    margin-bottom: 2rem; 
+    box-shadow: var(--shadow); 
+    display: flex; 
+    gap: 1rem; 
+    flex-wrap: wrap; 
+} 
+.search-box input { 
+    flex: 1; 
+    min-width: 200px; 
+} 
+ 
+    </style> 
+</head> 
+<body> 
+    <section id="events" class="section active"> 
+    <h2>🎉 Upcoming Events</h2> 
+     
+    <div class="search-box"> 
+        <input type="text" id="eventSearch" placeholder="Search events..." 
+style="padding: 10px; border: 2px solid var(--border); border-radius: 8px;"> 
+        <button class="secondary-btn" onclick="filterEvents()">Filter</button> 
+    </div> 
+    </section> 
+    <script>
+         function filterEvents() { 
+    const searchTerm = 
+document.getElementById('eventSearch')?.value.toLowerCase() || ''; 
+    const eventsList = document.getElementById('eventsList'); 
+    const cards = eventsList?.querySelectorAll('.card') || []; 
+ 
+    cards.forEach(card => { 
+        const text = card.textContent.toLowerCase(); 
+        card.style.display = text.includes(searchTerm) ? 'block' : 'none'; 
+    }); 
+} 
+    </script>
+    </body>
+    </html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Event Hub Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #00d4ff;
+            --dark: #0f0f1e;
+            --light: #f7f8fb;
+            --text: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .login-container {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin: 30px 0 10px 0;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            color: var(--text);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+            user-select: none;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .confirm-group {
+            display: none;
+        }
+
+        .confirm-group.show {
+            display: block;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 16px 0;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--secondary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.error {
+            background-color: #fee;
+            color: var(--error);
+            border: 1px solid #fcc;
+        }
+
+        .message.success {
+            background-color: #efe;
+            color: var(--success);
+            border: 1px solid #cfc;
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .toggle-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-link:hover {
+            color: var(--secondary);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 35%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .security-info {
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.03), rgba(37, 117, 252, 0.03));
+            border-left: 3px solid var(--primary);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text);
+            margin-top: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .security-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 40px 25px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .remember-forgot {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo">🎉 Event Hub Connect</div>
+            <div class="logo-subtitle">Welcome</div>
+        </div>
+
+        <!-- Login/Register Title -->
+        <h2 id="title">Login</h2>
+        <p class="subtitle" id="subtitle">Sign in to your account or register a new one</p>
+
+        <!-- Login/Register Form (username-based) -->
+        <form onsubmit="handleAction(event)">
+            <!-- Username Field -->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="yourusername"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="••••••••"
+                        required
+                    >
+                    <span class="password-toggle" onclick="togglePassword('password', this)">👁</span>
+                </div>
+            </div>
+
+            <!-- Confirm Password Field (for register only) -->
+            <div class="form-group confirm-group" id="confirmGroup">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="••••••••"
+                    >
+                    <span class="password-toggle" onclick="togglePassword('confirmPassword', this)">👁</span>
+                </div>
+            </div>
+
+            <!-- Remember & Forgot Password -->
+            <div class="remember-forgot" id="rememberSection">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember">
+                    <label for="remember" style="margin: 0; font-weight: 400;">Remember me</label>
+                </div>
+                <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+
+            <!-- Login/Register Button -->
+            <button type="submit" class="login-btn" id="actionBtn">Login</button>
+
+            <!-- Message -->
+            <div class="message" id="message"></div>
+
+            <!-- Security Info -->
+            <div class="security-info" id="securityInfo">
+                <span class="security-icon">🔐</span>
+                <span>Your credentials are stored locally for this demo. Register before logging in.</span>
+            </div>
+        </form>
+
+        <!-- Toggle Section -->
+        <p class="toggle-text" id="toggleSection">
+            Don't have an account? <span class="toggle-link" onclick="toggleForm()">Register</span>
+        </p>
+    </div>
+</div>
+
+<script>
+    let isRegister = false;
+
+    function toggleForm() {
+        isRegister = !isRegister;
+
+        const title = document.getElementById("title");
+        const subtitle = document.getElementById("subtitle");
+        const actionBtn = document.getElementById("actionBtn");
+        const confirmGroup = document.getElementById("confirmGroup");
+        const rememberSection = document.getElementById("rememberSection");
+        const toggleSection = document.getElementById("toggleSection");
+        const securityInfo = document.getElementById("securityInfo");
+
+        if (isRegister) {
+            title.textContent = "Register";
+            subtitle.textContent = "Create a new account";
+            actionBtn.textContent = "Register";
+            confirmGroup.classList.add("show");
+            rememberSection.style.display = "none";
+            securityInfo.innerHTML = '<span class="security-icon">📋</span><span>Choose a username and password to register.</span>';
+            toggleSection.innerHTML = 'Already have an account? <span class="toggle-link" onclick="toggleForm()">Login</span>';
+        } else {
+            title.textContent = "Login";
+            subtitle.textContent = "Sign in to your account";
+            actionBtn.textContent = "Login";
+            confirmGroup.classList.remove("show");
+            rememberSection.style.display = "flex";
+            securityInfo.innerHTML = '<span class="security-icon">🔐</span><span>Your credentials are stored locally for this demo.</span>';
+            toggleSection.innerHTML = 'Don\'t have an account? <span class="toggle-link" onclick="toggleForm()">Register</span>';
+        }
+
+        document.getElementById("message").textContent = "";
+        document.getElementById("message").className = "message";
+    }
+
+    function togglePassword(id, icon) {
+        const input = document.getElementById(id);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.textContent = "🙈";
+        } else {
+            input.type = "password";
+            icon.textContent = "👁";
+        }
+    }
+
+    function handleAction(event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const confirmPassword = document.getElementById("confirmPassword").value.trim();
+        const message = document.getElementById("message");
+
+        message.className = "message";
+
+        if (!username || !password) {
+            showMessage("All fields are required", "error");
+            return;
+        }
+
+        if (password.length < 6) {
+            showMessage("Password must be at least 6 characters", "error");
+            return;
+        }
+
+        const users = JSON.parse(localStorage.getItem("users") || "{}");
+
+        /* ================= REGISTER ================= */
+        if (isRegister) {
+            if (!confirmPassword) {
+                showMessage("Please confirm password", "error");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match", "error");
+                return;
+            }
+
+            if (users[username]) {
+                showMessage("Username already exists", "error");
+                return;
+            }
+
+            users[username] = password;
+            localStorage.setItem("users", JSON.stringify(users));
+            showMessage("Registration successful! Please login.", "success");
+
+            setTimeout(() => {
+                toggleForm();
+                document.getElementById("username").value = "";
+                document.getElementById("password").value = "";
+                document.getElementById("confirmPassword").value = "";
+            }, 1200);
+            return;
+        }
+
+        /* ================= LOGIN ================= */
+        if (!users[username]) {
+            showMessage("User not registered. Please register first.", "error");
+            return;
+        }
+
+        if (users[username] !== password) {
+            showMessage("Incorrect password", "error");
+            return;
+        }
+
+        showMessage("Login successful! Redirecting...", "success");
+        localStorage.setItem("userLoggedIn", JSON.stringify({ username, loginTime: new Date().toLocaleString() }));
+
+        setTimeout(() => {
+            window.location.href = "User Page.html";
+        }, 1000);
+    }
+
+    function showMessage(text, type) {
+        const message = document.getElementById("message");
+        message.textContent = text;
+        message.className = `message show ${type}`;
+    }
+
+    // Clear message on input
+    document.getElementById("username").addEventListener("input", () => {
+        document.getElementById("message").className = "message";
+    });
+
+    document.getElementById("password").addEventListener("input", () => {
+        document.getElementById("message").className = "message";
+    });
+</script>
+
+</body>
+</html>

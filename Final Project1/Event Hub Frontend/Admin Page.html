@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - EventHub Connect Administration Panel">
+    <meta name="keywords" content="Admin, Event Management, Vendor Management, Dashboard">
+    <title>Admin Dashboard - EventHub Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --dark: #0f0f1e;
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #333;
+            --text-light: #666;
+            --success: #2ecc71;
+            --pending: #f39c12;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --border: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 40px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Optima';
+        }
+
+        header p {
+            opacity: 0.95;
+            font-size: 1.1rem;
+            font-weight: 300;
+            font-family: 'Rockwell Extra Bold';
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: white;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            border: none;
+            padding: 12px 20px;
+            background: transparent;
+            color: var(--text);
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            font-family: 'Rockwell';
+        }
+
+        nav button:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* SECTIONS */
+        .section {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            font-weight: 600;
+            font-family: 'Constantia';
+        }
+
+        /* CARD */
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin: 0.5rem 0;
+        }
+
+        /* BUTTON STYLES */
+        .primary-btn,
+        .secondary-btn,
+        .danger-btn,
+        .btn-primary {
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .primary-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .secondary-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .danger-btn {
+            background: var(--danger);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+        }
+
+        .danger-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        /* INPUT & FORM STYLES */
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            margin-top: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(106, 17, 203, 0.2);
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* BADGE */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .badge.active {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+        }
+
+        .badge.inactive {
+            background: linear-gradient(135deg, var(--danger), #c0392b);
+        }
+
+        .badge.pending {
+            background: linear-gradient(135deg, var(--pending), #e8860f);
+        }
+
+        .badge.verified {
+            background: linear-gradient(135deg, var(--info), #2980b9);
+        }
+
+        /* ADMIN TABLE */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .admin-table thead {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .admin-table tbody tr:hover {
+            background-color: #f5f7fa;
+        }
+
+        .admin-table .action-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* FORM GROUP */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        /* SEARCH & FILTER */
+        .search-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box input,
+        .search-box select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* LIST ITEMS */
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        li:hover {
+            background: #f1f4fb;
+            transform: translateX(5px);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-light);
+            background: white;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-table {
+                font-size: 0.85rem;
+            }
+
+            .admin-table th,
+            .admin-table td {
+                padding: 0.75rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .search-box select {
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎉 Event Hub Connect - Admin Dashboard</h1>
+        <p>Complete Platform Administration & Control Center</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('overview')">📊 Overview</button>
+        <button onclick="showSection('users')">👥 Users</button>
+        <button onclick="showSection('events')">📅 Events</button>
+        <button onclick="showSection('stalls')">🏪 Stalls</button>
+        <button onclick="showSection('bookings')">📋 Bookings</button>
+        <button onclick="showSection('payments')">💳 Payments</button>
+        <button onclick="showSection('reports')">📈 Reports</button>
+        <button onclick="showSection('settings')">⚙️ Settings</button>
+        <button onclick="logout()">🚪 Logout</button>
+    </nav>
+
+    <!-- OVERVIEW SECTION -->
+    <section id="overview" class="section active">
+        <h2>📊 Dashboard Overview</h2>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">0</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalEvents">0</div>
+                <div class="stat-label">Active Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalBookings">0</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRevenue">₹0</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🔔 System Status</h3>
+            <p><strong>Platform Status:</strong> <span class="badge active">OPERATIONAL</span></p>
+            <p style="margin-top: 1rem;"><strong>Last Backup:</strong> Today 3:45 PM</p>
+            <p><strong>Active Sessions:</strong> <span id="activeSessions">12</span> users</p>
+            <p style="margin-top: 1rem; color: var(--text-light);">All systems functioning normally. No issues detected.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📋 Recent Activity</h3>
+            <ul id="activityLog">
+                <li style="border-left: none; background: #f8f9fa; padding: 20px; text-align: center;">No recent
+                    activity</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- USERS MANAGEMENT -->
+    <section id="users" class="section">
+        <h2>👥 User Management</h2>
+
+        <div class="search-box">
+            <input type="text" id="userSearch" placeholder="Search users...">
+            <select id="userRole">
+                <option value="">All Roles</option>
+                <option value="Vendor">Vendor</option>
+                <option value="Organizer">Event Organizer</option>
+                <option value="Admin">Admin</option>
+            </select>
+            <button class="secondary-btn" onclick="filterUsers()">Filter</button>
+        </div>
+
+        <div class="card">
+            <h3>👥 Registered Users List</h3>
+            <div style="overflow-x: auto;">
+                <table class="admin-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding: 2rem;">No users found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>➕ Add New User</h3>
+            <form onsubmit="addNewUser(event)">
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="newUserName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="newUserEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Role:</label>
+                    <select id="newUserRole" required>
+                        <option value="">Select Role</option>
+                        <option value="Vendor">Vendor</option>
+                        <option value="Organizer">Event Organizer</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Add User</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- EVENTS MANAGEMENT -->
+    <section id="events" class="section">
+        <h2>📅 Event Management</h2>
+
+        <div class="search-box">
+            <input type="text" id="eventSearch" placeholder="Search events...">
+            <button class="secondary-btn" onclick="filterEvents()">Filter</button>
+        </div>
+
+        <div class="card">
+            <h3>📋 All Events</h3>
+            <div style="overflow-x: auto;">
+                <table class="admin-table" id="eventsTable">
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Event Name</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding: 2rem;">No events found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>➕ Create New Event</h3>
+            <form onsubmit="createEvent(event)">
+                <div class="form-group">
+                    <label>Event Name:</label>
+                    <input type="text" id="eventName" required>
+                </div>
+                <div class="form-group">
+                    <label>Date:</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Location:</label>
+                    <input type="text" id="eventLocation" required>
+                </div>
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea id="eventDesc" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Create Event</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- STALLS MANAGEMENT -->
+    <section id="stalls" class="section">
+        <h2>🏪 Stall Management</h2>
+
+        <div class="search-box">
+            <input type="text" id="stallSearch" placeholder="Search stalls...">
+            <button class="secondary-btn" onclick="filterStalls()">Filter</button>
+        </div>
+
+        <div class="card">
+            <h3>🏪 All Stalls</h3>
+            <div style="overflow-x: auto;">
+                <table class="admin-table" id="stallsTable">
+                    <thead>
+                        <tr>
+                            <th>Stall ID</th>
+                            <th>Stall Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Availability</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stallsTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding: 2rem;">No stalls found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>➕ Add New Stall</h3>
+            <form onsubmit="createStall(event)">
+                <div class="form-group">
+                    <label>Stall Name:</label>
+                    <input type="text" id="stallName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category:</label>
+                    <select id="stallCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">🍔 Food & Beverages</option>
+                        <option value="Retail">🛍 Retail & Shopping</option>
+                        <option value="Crafts">🎨 Arts & Crafts</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (per day):</label>
+                    <input type="number" id="stallPrice" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Stall</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- BOOKINGS MANAGEMENT -->
+    <section id="bookings" class="section">
+        <h2>📋 Booking Management</h2>
+
+        <div class="search-box">
+            <input type="text" id="bookingSearch" placeholder="Search bookings...">
+            <select id="bookingStatus">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+            <button class="secondary-btn" onclick="filterBookings()">Filter</button>
+        </div>
+
+        <div class="card">
+            <h3>📋 All Bookings</h3>
+            <div style="overflow-x: auto;">
+                <table class="admin-table" id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>User</th>
+                            <th>Stall</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align:center; padding: 2rem;">No bookings found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENTS MANAGEMENT -->
+    <section id="payments" class="section">
+        <h2>💳 Payment Management</h2>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalTransactions">0</div>
+                <div class="stat-label">Total Transactions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingPayments">₹0</div>
+                <div class="stat-label">Pending Payments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completedPayments">₹0</div>
+                <div class="stat-label">Completed Payments</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💳 Payment Transactions</h3>
+            <div style="overflow-x: auto;">
+                <table class="admin-table" id="paymentsTable">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>User</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentsTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding: 2rem;">No payment records</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="section">
+        <h2>📈 Reports & Analytics</h2>
+
+        <div class="card">
+            <h3>📊 Generate Report</h3>
+            <form onsubmit="generateReport(event)">
+                <div class="form-group">
+                    <label>Report Type:</label>
+                    <select id="reportType" required>
+                        <option value="">Select Report Type</option>
+                        <option value="Revenue">Revenue Report</option>
+                        <option value="Bookings">Bookings Report</option>
+                        <option value="Users">Users Report</option>
+                        <option value="Events">Events Report</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date Range (From):</label>
+                    <input type="date" id="reportFromDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Date Range (To):</label>
+                    <input type="date" id="reportToDate" required>
+                </div>
+                <button type="submit" class="btn-primary">Generate Report</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>📋 Recent Reports</h3>
+            <ul id="reportsList">
+                <li style="border-left: none; background: #f8f9fa; padding: 20px; text-align: center;">No reports
+                    generated yet</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="section">
+        <h2>⚙️ System Settings</h2>
+
+        <div class="card">
+            <h3>🔧 Platform Settings</h3>
+            <form onsubmit="updateSettings(event)">
+                <div class="form-group">
+                    <label>Platform Name:</label>
+                    <input type="text" id="platformName" value="Event Hub Connect">
+                </div>
+                <div class="form-group">
+                    <label>Commission Rate (%):</label>
+                    <input type="number" id="commissionRate" value="10" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label>Support Email:</label>
+                    <input type="email" id="supportEmail" value="support@eventhub.com">
+                </div>
+                <div class="form-group">
+                    <label>Timezone:</label>
+                    <select id="timezone">
+                        <option value="UTC">UTC</option>
+                        <option value="IST">IST (Indian Standard Time)</option>
+                        <option value="EST">EST (Eastern Standard Time)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Settings</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>📋 Maintenance</h3>
+            <div style="margin-top: 1rem;">
+                <p><strong>Last Database Backup:</strong> Today 3:45 PM</p>
+                <button class="primary-btn" onclick="performBackup()" style="margin-top: 1rem;">Backup Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🔐 Security</h3>
+            <div style="margin-top: 1rem;">
+                <button class="primary-btn" onclick="resetAdminPassword()" style="margin-top: 1rem; width: auto;">Change
+                    Admin Password</button>
+                <button class="danger-btn" onclick="clearLogs()" style="margin-top: 1rem; width: auto;">Clear Activity
+                    Logs</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Event Hub Connect - Admin Panel | Version 1.0
+    </footer>
+
+    <script>
+        'use strict';
+
+        // ============ GLOBAL DATA ============
+        let adminUsers = [];
+        let adminEvents = [];
+        let adminStalls = [];
+        let adminBookings = [];
+        let adminPayments = [];
+
+        // ============ NAVIGATION ============
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            const targetSection = document.getElementById(id);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                updateSectionData(id);
+            }
+        }
+
+        function updateSectionData(sectionId) {
+            if (sectionId === 'overview') {
+                updateOverview();
+            } else if (sectionId === 'users') {
+                loadUsersTable();
+            } else if (sectionId === 'events') {
+                loadEventsTable();
+            } else if (sectionId === 'stalls') {
+                loadStallsTable();
+            } else if (sectionId === 'bookings') {
+                loadBookingsTable();
+            } else if (sectionId === 'payments') {
+                loadPaymentsTable();
+            }
+        }
+
+        // ============ OVERVIEW SECTION ============
+        async function updateOverview() {
+            try {
+                // Fetch latest data for stats
+                const userRes = await fetch('/api/admin/users');
+                const users = await userRes.json();
+                if (Array.isArray(users)) adminUsers = users;
+
+                const eventRes = await fetch('/api/events');
+                const events = await eventRes.json();
+                if (Array.isArray(events)) adminEvents = events;
+
+                const bookingRes = await fetch('/api/admin/bookings');
+                const bookings = await bookingRes.json();
+                if (Array.isArray(bookings)) adminBookings = bookings;
+
+                const paymentRes = await fetch('/api/admin/payments');
+                const payments = await paymentRes.json();
+                if (Array.isArray(payments)) adminPayments = payments;
+
+                const activityRes = await fetch('/api/admin/activities');
+                const activities = await activityRes.json();
+
+                // Update Overview Stats
+                document.getElementById('totalUsers').textContent = adminUsers.length;
+                document.getElementById('totalEvents').textContent = adminEvents.length;
+                document.getElementById('totalBookings').textContent = adminBookings.length;
+
+                const revenue = adminPayments.reduce((sum, p) => sum + (p.payment_status === 'Paid' ? parseFloat(p.amount) : 0), 0);
+                document.getElementById('totalRevenue').textContent = '₹' + revenue.toLocaleString();
+
+                // Update Activity Log
+                const activityLog = document.getElementById('activityLog');
+                if (Array.isArray(activities) && activities.length > 0) {
+                    activityLog.innerHTML = activities.map(log => `
+                        <li>
+                            <div style="flex:1;">
+                                <strong>${log.action}</strong>
+                                <br/><small>${log.details}</small>
+                            </div>
+                            <span style="font-size: 0.8rem; color: var(--text-light);">${log.created_at}</span>
+                        </li>
+                    `).join('');
+                } else {
+                    activityLog.innerHTML = '<li style="border-left: none; background: #f8f9fa; padding: 20px; text-align: center;">No recent activity</li>';
+                }
+            } catch (err) {
+                console.error('Error updating overview:', err);
+            }
+        }
+
+        // ============ USERS SECTION ============
+        async function loadUsersTable() {
+            try {
+                const response = await fetch('/api/admin/users');
+                const users = await response.json();
+
+                if (Array.isArray(users)) {
+                    adminUsers = users.map(u => ({
+                        id: u.user_id,
+                        name: u.full_name || u.username,
+                        email: u.email,
+                        role: 'Vendor', // Default mapping
+                        status: u.status,
+                        joinDate: u.created_at
+                    }));
+                }
+
+                const tbody = document.getElementById('usersTableBody');
+                const html = adminUsers.map(u => `
+            <tr>
+                <td>#${u.id}</td>
+                <td>${u.name}</td>
+                <td>${u.email}</td>
+                <td>${u.role}</td>
+                <td><span class="badge ${u.status === 'Active' ? 'active' : 'inactive'}">${u.status}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="editUser(${u.id})">Edit</button>
+                    <button class="danger-btn" onclick="suspendUser(${u.id})">Suspend</button>
+                </td>
+            </tr>
+        `).join('');
+                tbody.innerHTML = html || '<tr><td colspan="6" style="text-align:center; padding:2rem;">No users found</td></tr>';
+            } catch (error) {
+                console.error('Error loading users:', error);
+                showAlert('Failed to load users from database', 'error');
+            }
+        }
+
+        function filterUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const roleFilter = document.getElementById('userRole').value;
+
+            const filtered = adminUsers.filter(u => {
+                const nameMatch = u.name ? u.name.toLowerCase().includes(searchTerm) : false;
+                const emailMatch = u.email ? u.email.toLowerCase().includes(searchTerm) : false;
+                const matchSearch = nameMatch || emailMatch;
+                const matchRole = !roleFilter || u.role === roleFilter;
+                return matchSearch && matchRole;
+            });
+
+            const tbody = document.getElementById('usersTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem;">No users found</td></tr>';
+            } else {
+                tbody.innerHTML = filtered.map(u => `
+            <tr>
+                <td>#${u.id}</td>
+                <td>${u.name}</td>
+                <td>${u.email}</td>
+                <td>${u.role}</td>
+                <td><span class="badge ${u.status === 'Active' ? 'active' : 'inactive'}">${u.status}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="editUser(${u.id})">Edit</button>
+                    <button class="danger-btn" onclick="suspendUser(${u.id})">Suspend</button>
+                </td>
+            </tr>
+        `).join('');
+            }
+        }
+
+        async function addNewUser(event) {
+            event.preventDefault();
+            const name = document.getElementById('newUserName').value.trim();
+            const email = document.getElementById('newUserEmail').value.trim();
+            const role = document.getElementById('newUserRole').value;
+
+            if (!name || !email || !role) {
+                showAlert('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                // Generate a simple username from name/email
+                const username = email.split('@')[0] + Math.floor(Math.random() * 1000);
+
+                const response = await fetch('/api/admin/users', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: username,
+                        full_name: name,
+                        email: email
+                        // role is handled client-side for now in this demo app
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    await loadUsersTable();
+                    document.getElementById('newUserName').value = '';
+                    document.getElementById('newUserEmail').value = '';
+                    document.getElementById('newUserRole').value = '';
+                    showAlert('User added to database successfully!', 'success');
+                } else {
+                    showAlert(result.error || 'Failed to add user', 'error');
+                }
+            } catch (error) {
+                console.error('Error adding user:', error);
+                showAlert('Network error. Please try again.', 'error');
+            }
+        }
+
+        function editUser(userId) {
+            showAlert(`Edit mode for user #${userId}`, 'info');
+        }
+
+        function suspendUser(userId) {
+            const confirm = window.confirm('Are you sure you want to suspend this user?');
+            if (confirm) {
+                const user = adminUsers.find(u => u.id === userId);
+                if (user) {
+                    user.status = 'Suspended';
+                    loadUsersTable();
+                    showAlert('User suspended successfully', 'success');
+                }
+            }
+        }
+
+        // ============ EVENTS SECTION ============
+        async function loadEventsTable() {
+            try {
+                const response = await fetch('/api/events');
+                const events = await response.json();
+
+                if (Array.isArray(events)) {
+                    adminEvents = events.map(e => ({
+                        id: 'EV' + String(e.event_id).padStart(3, '0'),
+                        db_id: e.event_id,
+                        name: e.event_name,
+                        date: e.event_date,
+                        location: e.location,
+                        status: 'Active'
+                    }));
+                }
+
+                const tbody = document.getElementById('eventsTableBody');
+                const html = adminEvents.map(e => `
+            <tr>
+                <td>${e.id}</td>
+                <td>${e.name}</td>
+                <td>${e.date}</td>
+                <td>${e.location}</td>
+                <td><span class="badge active">${e.status}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="editEvent('${e.id}')">Edit</button>
+                    <button class="danger-btn" onclick="deleteEvent(${e.db_id})">Delete</button>
+                </td>
+            </tr>
+        `).join('');
+                tbody.innerHTML = html || '<tr><td colspan="6" style="text-align:center; padding:2rem;">No events found in database</td></tr>';
+            } catch (error) {
+                console.error('Error loading events:', error);
+                showAlert('Failed to load events from database', 'error');
+            }
+        }
+
+        function filterEvents() {
+            const searchTerm = document.getElementById('eventSearch').value.toLowerCase();
+            const filtered = adminEvents.filter(e => e.name.toLowerCase().includes(searchTerm) || e.location.toLowerCase().includes(searchTerm));
+
+            const tbody = document.getElementById('eventsTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem;">No events found</td></tr>';
+            } else {
+                tbody.innerHTML = filtered.map(e => `
+            <tr>
+                <td>${e.id}</td>
+                <td>${e.name}</td>
+                <td>${e.date}</td>
+                <td>${e.location}</td>
+                <td><span class="badge active">${e.status}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="editEvent('${e.id}')">Edit</button>
+                    <button class="danger-btn" onclick="deleteEvent(${e.db_id})">Delete</button>
+                </td>
+            </tr>
+        `).join('');
+            }
+        }
+
+        async function createEvent(event) {
+            event.preventDefault();
+            const name = document.getElementById('eventName').value.trim();
+            const date = document.getElementById('eventDate').value;
+            const location = document.getElementById('eventLocation').value.trim();
+            const desc = document.getElementById('eventDesc').value.trim();
+
+            if (!name || !date || !location || !desc) {
+                showAlert('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                // Ensure date format is correct for MySQL (YYYY-MM-DD HH:MM:SS or similar)
+                const formattedDate = date.replace('T', ' ');
+
+                const response = await fetch('/api/events', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event_name: name,
+                        event_date: formattedDate,
+                        location: location,
+                        description: desc,
+                        capacity: 100 // Default value
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    await loadEventsTable();
+                    document.getElementById('eventName').value = '';
+                    document.getElementById('eventDate').value = '';
+                    document.getElementById('eventLocation').value = '';
+                    document.getElementById('eventDesc').value = '';
+                    showAlert('Event created in database successfully!', 'success');
+                } else {
+                    showAlert(result.error || 'Failed to create event', 'error');
+                }
+            } catch (error) {
+                console.error('Error creating event:', error);
+                showAlert('Network error. Please try again.', 'error');
+            }
+        }
+
+        function editEvent(eventId) {
+            showAlert(`Edit mode for event ${eventId}`, 'info');
+        }
+
+        async function deleteEvent(eventId) {
+            const confirm = window.confirm('Are you sure you want to delete this event?');
+            if (confirm) {
+                try {
+                    const response = await fetch(`/api/events/${eventId}`, {
+                        method: 'DELETE'
+                    });
+                    if (response.ok) {
+                        await loadEventsTable();
+                        showAlert('Event deleted from database', 'success');
+                    } else {
+                        const result = await response.json();
+                        showAlert(result.error || 'Failed to delete event', 'error');
+                    }
+                } catch (error) {
+                    showAlert('Network error', 'error');
+                }
+            }
+        }
+
+        // ============ STALLS SECTION ============
+        async function loadStallsTable() {
+            try {
+                const response = await fetch('/api/stalls');
+                const stalls = await response.json();
+
+                if (Array.isArray(stalls)) {
+                    adminStalls = stalls.map(s => ({
+                        id: 'ST' + String(s.stall_id).padStart(3, '0'),
+                        db_id: s.stall_id,
+                        name: s.stall_name,
+                        category: s.category,
+                        price: s.price,
+                        availability: s.availability
+                    }));
+                }
+
+                const tbody = document.getElementById('stallsTableBody');
+                const html = adminStalls.map(s => `
+            <tr>
+                <td>${s.id}</td>
+                <td>${s.name}</td>
+                <td>${s.category}</td>
+                <td>₹${s.price}</td>
+                <td><span class="badge ${s.availability === 'Available' ? 'active' : 'pending'}">${s.availability}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="editStall('${s.id}')">Edit</button>
+                    <button class="danger-btn" onclick="deleteStall('${s.db_id}')">Delete</button>
+                </td>
+            </tr>
+        `).join('');
+                tbody.innerHTML = html || '<tr><td colspan="6" style="text-align:center; padding:2rem;">No stalls found in database</td></tr>';
+            } catch (err) {
+                showAlert('Failed to load stalls', 'error');
+            }
+        }
+
+        function filterStalls() {
+            const searchTerm = document.getElementById('stallSearch').value.toLowerCase();
+            const filtered = adminStalls.filter(s => s.name.toLowerCase().includes(searchTerm) || s.category.toLowerCase().includes(searchTerm));
+
+            const tbody = document.getElementById('stallsTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem;">No stalls found</td></tr>';
+            } else {
+                tbody.innerHTML = filtered.map(s => `
+            <tr>
+                <td>${s.id}</td>
+                <td>${s.name}</td>
+                <td>${s.category}</td>
+                <td>₹${s.price}</td>
+                <td><span class="badge active">${s.availability}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="editStall('${s.id}')">Edit</button>
+                    <button class="danger-btn" onclick="deleteStall(${s.db_id})">Delete</button>
+                </td>
+            </tr>
+        `).join('');
+            }
+        }
+
+        async function createStall(event) {
+            event.preventDefault();
+            const name = document.getElementById('stallName').value.trim();
+            const category = document.getElementById('stallCategory').value;
+            const price = document.getElementById('stallPrice').value;
+
+            if (!name || !category || !price) {
+                showAlert('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/stalls', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        stall_name: name,
+                        category: category,
+                        price: parseFloat(price)
+                    })
+                });
+
+                if (response.ok) {
+                    await loadStallsTable();
+                    document.getElementById('stallName').value = '';
+                    document.getElementById('stallCategory').value = '';
+                    document.getElementById('stallPrice').value = '';
+                    showAlert('Stall added successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to create stall', 'error');
+                }
+            } catch (error) {
+                showAlert('Network error', 'error');
+            }
+        }
+
+        function editStall(stallId) {
+            showAlert(`Edit mode for stall ${stallId}`, 'info');
+        }
+
+        async function deleteStall(stallId) {
+            const confirm = window.confirm('Are you sure you want to delete this stall?');
+            if (confirm) {
+                try {
+                    const response = await fetch(`/api/stalls/${stallId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        await loadStallsTable();
+                        showAlert('Stall deleted successfully', 'success');
+                    } else {
+                        showAlert('Failed to delete stall', 'error');
+                    }
+                } catch (err) {
+                    showAlert('Network error', 'error');
+                }
+            }
+        }
+
+        // ============ BOOKINGS SECTION ============
+        async function loadBookingsTable() {
+            try {
+                const response = await fetch('/api/admin/bookings');
+                const bookings = await response.json();
+
+                if (Array.isArray(bookings)) {
+                    adminBookings = bookings.map(b => ({
+                        id: b.booking_code || 'BK' + b.booking_id,
+                        db_id: b.booking_id,
+                        user: b.user_name,
+                        stall: b.stall_name,
+                        date: b.booking_date,
+                        amount: b.amount,
+                        status: b.status
+                    }));
+                }
+
+                const tbody = document.getElementById('bookingsTableBody');
+                const html = adminBookings.map(b => `
+            <tr>
+                <td>${b.id}</td>
+                <td>${b.user}</td>
+                <td>${b.stall}</td>
+                <td>${b.date}</td>
+                <td>₹${b.amount}</td>
+                <td><span class="badge ${b.status === 'Confirmed' ? 'active' : 'pending'}">${b.status}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="approveBooking('${b.db_id}')">Approve</button>
+                    <button class="danger-btn" onclick="rejectBooking('${b.db_id}')">Reject</button>
+                </td>
+            </tr>
+        `).join('');
+                tbody.innerHTML = html || '<tr><td colspan="7" style="text-align:center; padding:2rem;">No bookings found in database</td></tr>';
+            } catch (err) {
+                showAlert('Failed to load bookings', 'error');
+            }
+        }
+
+        function filterBookings() {
+            const searchTerm = document.getElementById('bookingSearch').value.toLowerCase();
+            const status = document.getElementById('bookingStatus').value;
+
+            const filtered = adminBookings.filter(b => {
+                const matchSearch = b.id.toLowerCase().includes(searchTerm) || b.user.toLowerCase().includes(searchTerm);
+                const matchStatus = !status || b.status === status;
+                return matchSearch && matchStatus;
+            });
+
+            const tbody = document.getElementById('bookingsTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem;">No bookings found</td></tr>';
+            } else {
+                tbody.innerHTML = filtered.map(b => `
+            <tr>
+                <td>${b.id}</td>
+                <td>${b.user}</td>
+                <td>${b.stall}</td>
+                <td>${b.date}</td>
+                <td>₹${b.amount}</td>
+                <td><span class="badge ${b.status === 'Confirmed' ? 'active' : 'pending'}">${b.status}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="approveBooking('${b.id}')">Approve</button>
+                    <button class="danger-btn" onclick="rejectBooking('${b.id}')">Reject</button>
+                </td>
+            </tr>
+        `).join('');
+            }
+        }
+
+        function approveBooking(bookingId) {
+            const booking = adminBookings.find(b => b.id === bookingId);
+            if (booking) {
+                booking.status = 'Confirmed';
+                loadBookingsTable();
+                showAlert('Booking approved successfully!', 'success');
+            }
+        }
+
+        function rejectBooking(bookingId) {
+            const confirm = window.confirm('Are you sure you want to reject this booking?');
+            if (confirm) {
+                adminBookings = adminBookings.filter(b => b.id !== bookingId);
+                loadBookingsTable();
+                showAlert('Booking rejected', 'success');
+            }
+        }
+
+        // ============ PAYMENTS SECTION ============
+        async function loadPaymentsTable() {
+            try {
+                const response = await fetch('/api/admin/payments');
+                const payments = await response.json();
+
+                if (Array.isArray(payments)) {
+                    adminPayments = payments.map(p => ({
+                        id: p.transaction_id || 'TXN' + p.payment_id,
+                        user: p.user_name,
+                        amount: p.amount,
+                        date: p.payment_date,
+                        status: p.payment_status
+                    }));
+                }
+
+                const tbody = document.getElementById('paymentsTableBody');
+                const html = adminPayments.map(p => `
+            <tr>
+                <td>${p.id}</td>
+                <td>${p.user}</td>
+                <td>₹${p.amount}</td>
+                <td>${p.date}</td>
+                <td><span class="badge active">${p.status}</span></td>
+                <td class="action-btns">
+                    <button class="secondary-btn" onclick="viewPayment('${p.id}')">View</button>
+                </td>
+            </tr>
+        `).join('');
+                tbody.innerHTML = html || '<tr><td colspan="6" style="text-align:center; padding:2rem;">No payments found in database</td></tr>';
+
+                // Update stats
+                const totalTxn = adminPayments.length;
+                const completed = adminPayments.reduce((sum, p) => p.status === 'Paid' ? sum + parseFloat(p.amount) : sum, 0);
+                const pending = adminPayments.reduce((sum, p) => p.status === 'Pending' ? sum + parseFloat(p.amount) : sum, 0);
+
+                document.getElementById('totalTransactions').textContent = totalTxn;
+                document.getElementById('pendingPayments').textContent = '₹' + pending.toLocaleString();
+                document.getElementById('completedPayments').textContent = '₹' + completed.toLocaleString();
+            } catch (err) {
+                showAlert('Failed to load payments', 'error');
+            }
+        }
+
+        function viewPayment(paymentId) {
+            showAlert(`Payment details for ${paymentId}`, 'info');
+        }
+
+        // ============ REPORTS SECTION ============
+        function generateReport(event) {
+            event.preventDefault();
+            const type = document.getElementById('reportType').value;
+            const fromDate = document.getElementById('reportFromDate').value;
+            const toDate = document.getElementById('reportToDate').value;
+
+            if (!type || !fromDate || !toDate) {
+                showAlert('Please fill all fields', 'error');
+                return;
+            }
+
+            const report = {
+                id: 'RPT' + Date.now(),
+                type: type,
+                fromDate: fromDate,
+                toDate: toDate,
+                generatedDate: new Date().toLocaleDateString(),
+                status: 'Completed'
+            };
+
+            const reportsList = document.getElementById('reportsList');
+            const li = document.createElement('li');
+            li.innerHTML = `
+        <div style="flex: 1;">
+            <strong>${report.type} Report</strong>
+            <br/>
+            <small style="color: var(--text-light);">Period: ${report.fromDate} to ${report.toDate}</small>
+        </div>
+        <div>
+            <button class="secondary-btn" onclick="downloadReport('${report.id}')">Download</button>
+        </div>
+    `;
+            reportsList.insertBefore(li, reportsList.firstChild);
+
+            showAlert('Report generated successfully!', 'success');
+        }
+
+        function downloadReport(reportId) {
+            showAlert(`Downloading report ${reportId}...`, 'success');
+        }
+
+        // ============ SETTINGS SECTION ============
+        function updateSettings(event) {
+            event.preventDefault();
+            showAlert('Settings updated successfully!', 'success');
+        }
+
+        function performBackup() {
+            showAlert('Database backup in progress...', 'info');
+            setTimeout(() => {
+                showAlert('Backup completed successfully!', 'success');
+            }, 2000);
+        }
+
+        function resetAdminPassword() {
+            const password = prompt('Enter new password:');
+            if (password && password.length >= 6) {
+                showAlert('Password changed successfully!', 'success');
+            } else if (password) {
+                showAlert('Password must be at least 6 characters', 'error');
+            }
+        }
+
+        function clearLogs() {
+            const confirm = window.confirm('Are you sure you want to clear all activity logs? This action cannot be undone.');
+            if (confirm) {
+                showAlert('Activity logs cleared', 'success');
+            }
+        }
+
+        // ============ UTILITY FUNCTIONS ============
+        function showAlert(message, type) {
+            const alertBox = document.createElement('div');
+            const bgColor = type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--info)';
+
+            alertBox.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        background: ${bgColor};
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        font-weight: 500;
+        z-index: 9999;
+        max-width: 300px;
+    `;
+
+            alertBox.textContent = message;
+            document.body.appendChild(alertBox);
+
+            setTimeout(() => alertBox.remove(), 3000);
+        }
+
+        function logout() {
+            const confirm = window.confirm('Are you sure you want to logout?');
+            if (confirm) {
+                window.location.href = "/admin/logout";
+            }
+        }
+
+        // ============ INITIALIZATION ============
+        window.addEventListener('DOMContentLoaded', () => {
+            updateOverview();
+        });
+    </script>
+
+</body>
+
+</html>
